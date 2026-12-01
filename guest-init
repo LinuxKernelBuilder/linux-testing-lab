@@ -1,0 +1,8 @@
+#!/bin/busybox sh
+set -eu
+/bin/busybox mount -t proc proc /proc
+for arg in $(/bin/busybox cat /proc/cmdline); do
+  case "$arg" in proof=*) nonce=${arg#proof=};; esac
+done
+echo "LKB_BOOT_OK ${nonce:?}"
+/bin/busybox poweroff -f
